@@ -1,0 +1,411 @@
+/* Tipografías (como en tu página de flores). Si no hay internet,
+   el navegador usa las alternativas "cursive" y "serif". */
+@import url('https://fonts.googleapis.com/css2?family=Rouge+Script&family=Modern+Antiqua&display=swap');
+
+/* ==========================================================
+   VARIABLES DE COLOR (negro suave, beige, café, azul y verde pastel)
+   ========================================================== */
+:root {
+  --fondo: #f4ede0;             /* fondo de la página (beige) */
+  --color-suave: #fbf7ef;       /* crema: tarjetas y cajas */
+  --color-encabezado: #cfdde8;  /* azul pastel del encabezado */
+  --color-principal: #8a6a50;   /* café: botones y títulos */
+  --color-oscuro: #6e5340;      /* café oscuro: hover y título */
+  --verde: #b5ccb0;             /* verde pastel */
+  --azul: #a9c4d6;              /* azul pastel */
+  --texto: #36322e;             /* negro suave */
+  --sombra: 0 6px 20px rgba(54, 50, 46, 0.12);
+}
+
+/* ==========================================================
+   BASE
+   ========================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Modern Antiqua", Georgia, serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.7;
+  transition: background 0.4s;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================================
+   ENCABEZADO
+   ========================================================== */
+.encabezado {
+  text-align: center;
+  padding: 40px 20px 36px;
+  background: linear-gradient(160deg, var(--color-encabezado) 0%, var(--verde) 100%);
+  border-radius: 0 0 40px 40px;
+}
+
+.encabezado h1 {
+  font-family: "Rouge Script", cursive;
+  font-weight: normal;
+  font-size: clamp(3.2rem, 14vw, 5rem);
+  color: var(--color-oscuro);
+  line-height: 1.2;
+}
+
+.encabezado__mensaje {
+  max-width: 540px;
+  margin: 8px auto 0;
+  font-size: clamp(1rem, 3.5vw, 1.2rem);
+}
+
+/* ==========================================================
+   SECCIONES
+   ========================================================== */
+.seccion {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.seccion h2 {
+  color: var(--color-principal);
+  font-weight: normal;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  margin-bottom: 24px;
+}
+
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ==========================================================
+   CARRUSEL (marco tipo foto instantánea)
+   ========================================================== */
+.marco {
+  max-width: 640px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 14px;
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+  transform: rotate(-1deg);
+  transition: transform 0.3s;
+}
+
+.marco:hover {
+  transform: rotate(0deg);
+}
+
+/* Cuadro de tamaño fijo: no cambia de tamaño al pasar de una foto a otra,
+   así el botón "Momentos" siempre queda en el mismo lugar. */
+.visor {
+  background: var(--texto);
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  max-height: 75vh;
+  width: 100%;
+  position: relative;
+}
+
+/* position: absolute + inset: 0 hace que la imagen mida EXACTAMENTE el cuadro,
+   y object-fit: contain la ajusta adentro sin cortarla.
+   (Antes: height: 100% dentro de un grid no tomaba el alto del cuadro,
+   la foto se estiraba a su alto natural y overflow: hidden cortaba el resto.) */
+.visor__imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.35s ease;
+}
+
+.visor__imagen.cargando {
+  opacity: 0;
+}
+
+.visor__error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: var(--fondo);
+  font-size: 0.95rem;
+}
+
+.visor__error[hidden] {
+  display: none;
+}
+
+.controles {
+  max-width: 640px;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.controles__contador {
+  color: var(--color-principal);
+}
+
+/* ==========================================================
+   TARJETAS (como los productos)
+   ========================================================== */
+.tarjeta {
+  background: var(--color-suave);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+}
+
+.tarjeta:nth-child(odd)  { border-top: 6px solid var(--azul); }
+.tarjeta:nth-child(even) { border-top: 6px solid var(--verde); }
+
+/* Si la foto no existe, se ve la inicial del nombre sobre el color pastel */
+.tarjeta__foto {
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--azul), var(--verde));
+  display: grid;
+  place-items: center;
+}
+
+/* La inicial y la foto ocupan la misma celda (1/1): la foto queda encima */
+.tarjeta__foto::before {
+  grid-area: 1 / 1;
+  content: attr(data-inicial);
+  font-family: "Rouge Script", cursive;
+  font-size: 5rem;
+  color: #fff;
+}
+
+/* width 100% + height auto: la foto se ve COMPLETA, con su proporción
+   original. (Antes: object-fit: cover llenaba el cuadro y recortaba.) */
+.tarjeta__foto img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  max-height: 380px;   /* evita tarjetas gigantes con fotos muy verticales */
+  object-fit: contain; /* si llega al tope, la foto se achica, no se corta */
+}
+
+.tarjeta__foto img.sin-foto {
+  display: none;
+}
+
+/* Alto mínimo SOLO cuando la foto no existe, para que la inicial se vea bien */
+.tarjeta__foto:has(img.sin-foto) {
+  min-height: 200px;
+}
+
+.tarjeta h3 {
+  color: var(--color-oscuro);
+  font-weight: normal;
+  font-size: 1.3rem;
+}
+
+/* ==========================================================
+   BOTÓN
+   ========================================================== */
+.boton {
+  display: inline-block;
+  background: var(--color-principal);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.boton:hover {
+  background: var(--color-oscuro);
+  transform: scale(1.05);
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   HOY: FECHA Y FRASE
+   ========================================================== */
+.hoy {
+  max-width: 700px;
+  margin: 0 auto;
+  background: var(--verde);
+  border-radius: 24px;
+  box-shadow: var(--sombra);
+  padding: 24px 20px 28px;
+}
+
+.hoy__fecha {
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  margin-bottom: 16px;
+}
+
+.hoy__cita {
+  background: var(--color-suave);
+  border-radius: 16px;
+  padding: 24px 20px;
+}
+
+.hoy__frase {
+  font-size: clamp(1.1rem, 4vw, 1.35rem);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.hoy__autor {
+  color: var(--color-principal);
+}
+
+.hoy__autor::before {
+  content: "— ";
+}
+
+/* ==========================================================
+   ACCESIBILIDAD
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+.video-section {
+    width: 100%;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+.video-section {
+    width: 100%;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+
+.video-section {
+    width: 100%;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+.video-section {
+    width: 100%;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+.video-section {
+    width: 100%;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Un regalo de cumpleaños para papá.">
+  <title>Brayan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== ENCABEZADO ========== -->
+  <header class="encabezado">
+    <h1>Brayan</h1>
+    <p class="encabezado__mensaje">
+      Hola pa, espero que estés muy bien, este era tu regalo de cumpleaños
+      pero, como ves, me demoré un poquitico.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- ========== MOMENTOS (carrusel) ========== -->
+    <section id="momentos" class="seccion">
+      <h2>Nuestros momentos</h2>
+
+      <div class="marco">
+        <div class="visor">
+          <img id="foto" class="visor__imagen" src="fotos/foto1.jpg" alt="Foto 1">
+          <p id="foto-error" class="visor__error" hidden></p>
+        </div>
+      </div>
+
+      <div class="controles">
+        <span id="contador" class="controles__contador" aria-live="polite">1 / 37</span>
+        <button id="btn-momentos" class="boton" type="button">Momentos</button>
+      </div>
+    </section>
+
+    <!-- ========== PALABRAS (tarjetas) ========== -->
+    <section id="palabras" class="seccion">
+      <h2>Palabras para ti</h2>
+
+      <div class="cuadricula">
+        <article class="tarjeta">
+          <div class="tarjeta__foto" data-inicial="V">
+            <img src="fotos/vhianny.jpg" alt="Vhianny">
+          </div>
+          <h3>Vhianny</h3>
+          <p>Párrafo 1</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta__foto" data-inicial="E">
+            <img src="fotos/eithan.jpg" alt="Eithan">
+          </div>
+          <h3>Eithan</h3>
+          <p>Párrafo 2</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta__foto" data-inicial="V">
+            <img src="fotos/vivi.jpg" alt="Vivi">
+          </div>
+          <h3>Vivi</h3>
+          <p>Hola brayitan 
+
+
+Solo para ti siempre queda agradecimiento por haber estado a mi lado toda mi vida 
+
+Gracias a ti y mi mamá soy la persona que nunca se rinde y que siempre encuentra que hacer no le medimos a todo 
+
+Eres un gran hombre siempre serás mi hermano papá 💕 
+
+Solo me queda decirte que te esperamos con el corazón abierto no pierdo la fé de volvernos a encontrar y te deseo todos los días lo mejor 
+
+Que Dios te bendiga hoy y siempre 
+
+Yo aquí seguiré cumpliendo mi promesa de estar para ti y los niños 
+
+Te quiero muchísimo nunca lo olvides</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta__foto" data-inicial="J">
+            <img src="fotos/jhostyn.jpg" alt="Jhostyn">
+          </div>
+          <h3>Jhostyn</h3>
+          <p>hola pa,como estas? espero que bien, ps como ves me retrase muchisimo pero por fin termine, y no te puedo dar nada mas o bueno nose aun entoces te hice esta pagina que solo puedes acceder tu y te quieria decir que muchas gracias pa te amo muchisimo y sobre todo te lo agradezco demasiado por tod o lo que me diste y sobre todo enseñaste como los valores y el gran ejemplo que fuiste y eres, gracias pa enserio y realmente no se que mas decirte pero ps en resumen fuiste,eres y seras un gran papa, te amo pa mucho y si despues se me ocurre algo le voy agregando ala pagina </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== HOY (fecha y frase) ========== -->
+    <section id="hoy" class="seccion">
+      <h2>Hoy</h2>
+      <div class="hoy">
+        <p id="fecha" class="hoy__fecha"></p>
+        <blockquote class="hoy__cita">
+          <p id="frase" class="hoy__frase"></p>
+          <footer id="autor" class="hoy__autor"></footer>
+        </blockquote>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="frases.js"></script>
+  <script src="script.js"></script>
+
+<section class="video-section">
+    <h2>unos videos</h2>
+    <p>muñe </p>
+
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/Nhacq0rGOjA"
+            title="video muñe acampando"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+<section class="video-section">
+    <p>muñe las lajas</p>
+
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/J_DEbYf-bPA"
+            title="video de las lajas"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+
+<section class="video-section">
+    <p>muñe documental muerte</p>
+
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/e6P_cSXojTU"
+            title="documental muerte"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+<section class="video-section">
+    <p>pelicanger</p>
+
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/e6VoPgnHWX0"
+            title="pelicanger"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+<section class="video-section">
+    <p>doctops</p>
+
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/nxkqbD_Xejg"
+            title="doctops"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+
+</body>
+</html>
